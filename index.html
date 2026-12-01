@@ -164,6 +164,10 @@
   .t-tree { overflow:hidden; }
   .t-zoom { position:absolute; inset:0; transform:scale(1.18); transform-origin:54% 50%; }
   .credit { font-size:11px; color:var(--muted); margin:6px 0 0; opacity:.8; }
+  .card { min-height:calc(100vh - 72px); min-height:calc(100dvh - 72px); display:flex; flex-direction:column; }
+  #draw:not(.hidden), #nolink:not(.hidden) { flex:1; display:flex; flex-direction:column; justify-content:center; }
+  .details { max-height:0; overflow:hidden; transition:max-height .7s ease, opacity .5s .15s, transform .5s .15s; }
+  .details.show { max-height:640px; }
 </style>
 </head>
 <body>
@@ -420,7 +424,10 @@
     if (stage.classList.contains("open")) return;
     stage.classList.add("open");
     $("hint").style.opacity = 0;
-    setTimeout(() => $("details").classList.add("show"), 1100);
+    setTimeout(() => {
+      $("details").classList.add("show");
+      setTimeout(() => { try { window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" }); } catch (e) {} }, 750);
+    }, 1100);
   }
   stage.addEventListener("click", openGift);
   stage.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openGift(); } });
